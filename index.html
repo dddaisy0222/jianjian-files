@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1eb">
+  <title>拣拣 · Mac 文件整理体验</title>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+  <div class="desktop">
+    <div class="app-window">
+      <header class="titlebar">
+        <div class="traffic-lights" aria-hidden="true"><i></i><i></i><i></i></div>
+        <strong class="window-title">拣拣</strong>
+        <div class="title-actions">
+          <span class="privacy-pill"><i></i> 本地分析</span>
+          <button class="icon-button" id="helpButton" aria-label="使用说明">?</button>
+        </div>
+      </header>
+
+      <div class="app-layout">
+        <aside class="sidebar">
+          <a class="brand" href="#" aria-label="拣拣首页">
+            <span class="brand-mark">拣</span>
+            <span><strong>拣拣</strong><small>看懂文件，再放心整理</small></span>
+          </a>
+
+          <nav class="side-nav" aria-label="文件分类">
+            <button class="side-item active" data-filter="all">
+              <span class="side-icon">⌂</span><span>概览</span><b id="allCount">0</b>
+            </button>
+            <button class="side-item" data-filter="duplicate">
+              <span class="side-icon">▱</span><span>重复文件</span><b id="duplicateCount">0</b>
+            </button>
+            <button class="side-item" data-filter="installer">
+              <span class="side-icon">◇</span><span>安装包</span><b id="installerCount">0</b>
+            </button>
+            <button class="side-item" data-filter="unknown">
+              <span class="side-icon">?</span><span>看不懂</span><b id="unknownCount">0</b>
+            </button>
+          </nav>
+
+          <div class="sidebar-section">
+            <p>整理</p>
+            <button class="side-item" id="queueButton">
+              <span class="side-icon">✓</span><span>整理清单</span><b id="queueCount">0</b>
+            </button>
+          </div>
+
+          <div class="sidebar-foot">
+            <div class="disk-ring"><span id="spacePercent">0%</span></div>
+            <div><strong id="spaceLabel">等待体检</strong><small>可整理空间</small></div>
+          </div>
+        </aside>
+
+        <main class="content">
+          <section class="welcome-view" id="welcomeView">
+            <div class="welcome-copy">
+              <p class="kicker">MAC DOWNLOADS CHECKUP</p>
+              <h1>把下载文件夹<br>交给拣拣看一眼。</h1>
+              <p class="intro">找出真正重复的文件，认出安装包，再把陌生文件名翻译成人话。文件不会上传，也不会被自动删除。</p>
+              <div class="welcome-actions">
+                <button class="primary-button" id="pickFolderButton"><span>选择文件夹</span><b>⌘ O</b></button>
+                <button class="text-button" id="demoButton">先体验示例 <span>→</span></button>
+              </div>
+              <p class="browser-note">推荐在 Mac 的 Chrome 或 Safari 打开。首次选择文件夹时，浏览器会请求读取权限。</p>
+            </div>
+
+            <div class="product-preview" aria-label="拣拣产品能力预览">
+              <div class="preview-head">
+                <span>今天的整理建议</span>
+                <small>只在这台 Mac 上分析</small>
+              </div>
+              <div class="preview-summary">
+                <div class="check-mark">✓</div>
+                <div><strong>3 类文件值得看看</strong><small>先解释原因，再由你决定</small></div>
+              </div>
+              <article class="preview-row">
+                <span class="file-icon pdf">PDF</span>
+                <div><strong>活动方案 final 2.pdf</strong><small>与另一份内容完全相同</small></div>
+                <em>内容一样</em>
+              </article>
+              <article class="preview-row">
+                <span class="file-icon dmg">DMG</span>
+                <div><strong>Figma.dmg</strong><small>安装文件 · 建议确认应用已装好</small></div>
+                <em>安装包</em>
+              </article>
+              <article class="preview-row">
+                <span class="file-icon zip">ZIP</span>
+                <div><strong>8qf2_release_v5.zip</strong><small>可能是项目发布压缩包</small></div>
+                <em>帮我看懂</em>
+              </article>
+              <div class="preview-foot"><span>不上传文件</span><span>安全暂存</span><span>可以撤销</span></div>
+            </div>
+
+            <div class="capability-strip">
+              <article><span>01</span><strong>内容指纹去重</strong><p>不只看文件名，小文件会计算真实内容指纹。</p></article>
+              <article><span>02</span><strong>安装文件识别</strong><p>认出 DMG、PKG 等安装文件，避免误删应用本身。</p></article>
+              <article><span>03</span><strong>陌生名字翻译</strong><p>根据扩展名与命名线索，给出更容易理解的解释。</p></article>
+            </div>
+          </section>
+
+          <section class="results-view hidden" id="resultsView">
+            <div class="results-toolbar">
+              <div>
+                <p class="kicker">LOCAL CHECKUP</p>
+                <h1 id="resultTitle">下载文件夹体检完成</h1>
+                <p id="resultMeta">分析结果只保留在当前页面</p>
+              </div>
+              <div class="toolbar-actions">
+                <button class="secondary-button" id="exportButton">导出报告</button>
+                <button class="primary-button small" id="rescanButton">换个文件夹</button>
+                <button class="primary-button small organize-button" id="organizeButton">一键安全整理</button>
+              </div>
+            </div>
+
+            <div class="summary-grid">
+              <article class="summary-main">
+                <div class="summary-copy">
+                  <span>预计可整理</span>
+                  <strong id="reclaimSize">0 MB</strong>
+                  <p id="summarySentence">还没有发现需要处理的文件。</p>
+                </div>
+                <div class="summary-meter"><i id="summaryMeter"></i></div>
+              </article>
+              <button class="metric-card" data-filter-jump="duplicate"><span>重复文件</span><strong id="duplicateMetric">0</strong><small>按内容判断</small></button>
+              <button class="metric-card" data-filter-jump="installer"><span>安装包</span><strong id="installerMetric">0</strong><small>建议确认后处理</small></button>
+              <button class="metric-card" data-filter-jump="unknown"><span>看不懂</span><strong id="unknownMetric">0</strong><small>本地规则解释</small></button>
+            </div>
+
+            <div class="access-note" id="accessNote">
+              <div><strong>当前是只读体验</strong><span>使用 Mac Chrome 并重新选择文件夹，即可把确认项搬进“拣拣暂存区”。</span></div>
+              <button class="secondary-button" id="upgradeAccessButton">授予整理权限</button>
+            </div>
+
+            <div class="undo-banner hidden" id="undoBanner">
+              <div><strong id="undoTitle">已安全整理 0 个文件</strong><span id="undoCopy">原文件已搬进“拣拣暂存区”，本次页面内可以恢复。</span></div>
+              <button class="secondary-button" id="undoButton">撤销本次整理</button>
+            </div>
+
+            <div class="list-section">
+              <div class="list-toolbar">
+                <div class="tabs" role="tablist">
+                  <button class="tab active" data-tab="all">全部建议</button>
+                  <button class="tab" data-tab="duplicate">重复</button>
+                  <button class="tab" data-tab="installer">安装包</button>
+                  <button class="tab" data-tab="unknown">看不懂</button>
+                </div>
+                <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="搜索文件名"></label>
+              </div>
+              <div class="file-table">
+                <div class="table-head"><span>文件</span><span>拣拣的判断</span><span>大小</span><span></span></div>
+                <div id="fileRows"></div>
+                <div class="empty-state hidden" id="emptyState"><strong>这一类很干净</strong><p>没有发现需要你判断的文件。</p></div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <input id="folderInput" type="file" webkitdirectory multiple hidden>
+
+  <div class="scan-overlay hidden" id="scanOverlay" role="status" aria-live="polite">
+    <div class="scan-card">
+      <div class="scan-symbol"><i></i><i></i><i></i></div>
+      <p class="kicker">ANALYSING LOCALLY</p>
+      <h2 id="scanTitle">正在读取文件列表…</h2>
+      <p id="scanDetail">没有文件会离开你的电脑</p>
+      <div class="progress"><i id="scanBar"></i></div>
+      <span id="scanPercent">0%</span>
+    </div>
+  </div>
+
+  <div class="action-bar" id="actionBar">
+    <span><strong id="selectedCount">0</strong> 项已选择 · <b id="selectedSize">0 MB</b></span>
+    <button class="ghost-button" id="clearSelection">取消</button>
+    <button class="primary-button small" id="addQueueButton">加入整理清单</button>
+  </div>
+
+  <dialog id="detailDialog">
+    <div class="dialog-card">
+      <button class="dialog-close" data-close aria-label="关闭">×</button>
+      <div class="detail-top">
+        <span class="file-icon" id="detailIcon">PDF</span>
+        <div><p class="kicker" id="detailCategory">重复文件</p><h2 id="detailName">文件名</h2><p id="detailPath">路径</p></div>
+      </div>
+      <div class="reason-card"><span>拣拣的判断</span><strong id="detailReason"></strong><p id="detailExplanation"></p></div>
+      <div class="evidence" id="detailEvidence"></div>
+      <div class="dialog-actions"><button class="secondary-button" data-close>先留下</button><button class="primary-button small" id="detailQueueButton">加入整理清单</button></div>
+      <p class="dialog-safety">只有点击“一键安全整理”并再次确认后，文件才会被搬到“拣拣暂存区”。</p>
+    </div>
+  </dialog>
+
+  <dialog id="queueDialog">
+    <div class="dialog-card queue-card">
+      <button class="dialog-close" data-close aria-label="关闭">×</button>
+      <p class="kicker">REVIEW BEFORE ACTION</p>
+      <h2>整理清单</h2>
+      <p class="dialog-lead">这是给你回到 Finder 后逐项确认的清单。拣拣不会代替你删除文件。</p>
+      <div class="queue-list" id="queueList"></div>
+      <div class="dialog-actions"><button class="secondary-button" id="copyQueueButton">复制清单</button><button class="primary-button small" id="downloadQueueButton">下载 CSV</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="helpDialog">
+    <div class="dialog-card help-card">
+      <button class="dialog-close" data-close aria-label="关闭">×</button>
+      <p class="kicker">HOW IT WORKS</p>
+      <h2>Mac 体验版说明</h2>
+      <ol>
+        <li><b>选择文件夹</b><span>建议在 Mac Chrome 中选择“下载”文件夹，并授予读取与写入权限。</span></li>
+        <li><b>本地分析</b><span>重复文件指纹、安装包识别与名称解释均在当前浏览器完成。</span></li>
+        <li><b>安全整理</b><span>确认后把文件搬进文件夹内的“拣拣暂存区”，不会直接永久删除。</span></li>
+        <li><b>随时反悔</b><span>本次页面未关闭前可一键撤销；之后也能在 Finder 中手动取回。</span></li>
+      </ol>
+      <p class="help-limit"><strong>当前限制</strong>：网页无法确认某个 App 是否已经安装，因此安装包默认不勾选；Safari 暂不支持网页写回文件夹，可继续使用只读体检与导出清单。</p>
+    </div>
+  </dialog>
+
+  <dialog id="organizeDialog">
+    <div class="dialog-card organize-card">
+      <button class="dialog-close" data-close aria-label="关闭">×</button>
+      <p class="kicker">SAFE ORGANIZE</p>
+      <h2>一键整理，但不急着删除。</h2>
+      <p class="dialog-lead">拣拣默认只选中“内容完全相同且不是最新”的副本。你确认的文件会先完整复制到暂存区，校验成功后才从原位置移走。</p>
+      <div class="organize-list" id="organizeList"></div>
+      <div class="organize-summary">
+        <span><strong id="organizeCount">0</strong> 个文件</span>
+        <b id="organizeSize">0 MB</b>
+      </div>
+      <label class="confirm-check"><input type="checkbox" id="organizeConsent"> <span>我知道安装包无法自动确认是否已安装，并已检查勾选项</span></label>
+      <div class="dialog-actions">
+        <button class="secondary-button" data-close>再看一下</button>
+        <button class="primary-button small" id="confirmOrganizeButton" disabled>搬到拣拣暂存区</button>
+      </div>
+      <p class="dialog-safety">不移动陌生文件，不清空废纸篓，不上传任何内容。</p>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast"></div>
+  <script src="./assets/interactions.js"></script>
+</body>
+</html>
