@@ -399,9 +399,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSTableViewDataSource,
             for finding in selected {
                 do {
                     let quarantineRoot = root.appendingPathComponent("拣拣暂存区", isDirectory: true)
-                    let relative = finding.url.path.replacingOccurrences(of: root.path + "/", with: "")
-                    let relativeURL = URL(fileURLWithPath: relative)
-                    let destinationFolder = quarantineRoot.appendingPathComponent(relativeURL.deletingLastPathComponent().path, isDirectory: true)
+                    let parentPath = finding.url.deletingLastPathComponent().resolvingSymlinksInPath().standardizedFileURL.path
+                    let rootPath = root.resolvingSymlinksInPath().standardizedFileURL.path
+                    let relativeParent = parentPath == rootPath
+                        ? ""
+                        : String(parentPath.dropFirst(rootPath.count + 1))
+                    let destinationFolder = relativeParent.isEmpty
+                        ? quarantineRoot
+                        : quarantineRoot.appendingPathComponent(relativeParent, isDirectory: true)
                     try self.fileManager.createDirectory(at: destinationFolder, withIntermediateDirectories: true)
                     let destination = self.uniqueURL(in: destinationFolder, name: finding.url.lastPathComponent)
                     try self.fileManager.moveItem(at: finding.url, to: destination)

@@ -10,7 +10,7 @@ RESOURCES_DIR="${CONTENTS_DIR}/Resources"
 ARM_BINARY="${BUILD_DIR}/Jianjian-arm64"
 INTEL_BINARY="${BUILD_DIR}/Jianjian-x86_64"
 UNIVERSAL_BINARY="${MACOS_DIR}/Jianjian"
-ARCHIVE_PATH="${BUILD_DIR}/Jianjian-macOS-universal-v1.0.0.zip"
+ARCHIVE_PATH="${BUILD_DIR}/Jianjian-macOS-universal-v1.0.1.zip"
 SDK_PATH="/Library/Developer/CommandLineTools/SDKs/MacOSX15.4.sdk"
 MODULE_CACHE="${BUILD_DIR}/module-cache"
 
