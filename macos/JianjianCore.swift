@@ -79,9 +79,14 @@ enum JianjianCore {
         var moves: [CoreMoveRecord] = []
         for source in urls {
             let quarantineRoot = root.appendingPathComponent("拣拣暂存区", isDirectory: true)
-            let relative = source.path.replacingOccurrences(of: root.path + "/", with: "")
-            let relativeURL = URL(fileURLWithPath: relative)
-            let destinationFolder = quarantineRoot.appendingPathComponent(relativeURL.deletingLastPathComponent().path, isDirectory: true)
+            let parentPath = source.deletingLastPathComponent().resolvingSymlinksInPath().standardizedFileURL.path
+            let rootPath = root.resolvingSymlinksInPath().standardizedFileURL.path
+            let relativeParent = parentPath == rootPath
+                ? ""
+                : String(parentPath.dropFirst(rootPath.count + 1))
+            let destinationFolder = relativeParent.isEmpty
+                ? quarantineRoot
+                : quarantineRoot.appendingPathComponent(relativeParent, isDirectory: true)
             try manager.createDirectory(at: destinationFolder, withIntermediateDirectories: true)
             let destination = uniqueURL(in: destinationFolder, name: source.lastPathComponent)
             try manager.moveItem(at: source, to: destination)

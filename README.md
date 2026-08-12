@@ -7,7 +7,7 @@
 一款在浏览器里运行的 Mac 下载文件夹助手。<br>
 不上传文件，不直接永久删除，整理之后还可以反悔。
 
-[下载 Mac 版](https://github.com/dddaisy0222/jianjian-files/releases/latest/download/Jianjian-macOS-universal-v1.0.0.zip) · [网页体验](https://cowork.xiaohongshu.com/f/jianjian-files/) · [安全设计](#为什么整理是安全的)
+[下载 Mac 版](https://github.com/dddaisy0222/jianjian-files/releases/latest/download/Jianjian-macOS-universal-v1.0.1.zip) · [网页体验](https://cowork.xiaohongshu.com/f/jianjian-files/) · [安全设计](#为什么整理是安全的)
 
 </div>
 
@@ -50,7 +50,7 @@
 
 ### 安装 Mac App
 
-1. 下载 [Jianjian-macOS-universal-v1.0.0.zip](https://github.com/dddaisy0222/jianjian-files/releases/latest/download/Jianjian-macOS-universal-v1.0.0.zip)。
+1. 下载 [Jianjian-macOS-universal-v1.0.1.zip](https://github.com/dddaisy0222/jianjian-files/releases/latest/download/Jianjian-macOS-universal-v1.0.1.zip)。
 2. 解压后，把「拣拣.app」拖进“应用程序”。
 3. 首次打开时，在 Finder 中右键「拣拣.app」并选择「打开」。
 
