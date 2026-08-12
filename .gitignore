@@ -1,0 +1,9 @@
+.DS_Store
+.cowork.json
+.cowork/
+*.zip
+
+# Keep only the final product cover.
+cover*.png
+assets/generated/*
+!assets/generated/jianjian-product-landscape-v6.jpg
