@@ -7,7 +7,7 @@
 一款在浏览器里运行的 Mac 下载文件夹助手。<br>
 不上传文件，不直接永久删除，整理之后还可以反悔。
 
-[立即体验](https://cowork.xiaohongshu.com/f/jianjian-files/) · [安全设计](#为什么整理是安全的) · [本地运行](#本地运行)
+[下载 Mac 版](https://github.com/dddaisy0222/jianjian-files/releases/latest/download/Jianjian-macOS-universal-v1.0.0.zip) · [网页体验](https://cowork.xiaohongshu.com/f/jianjian-files/) · [安全设计](#为什么整理是安全的)
 
 </div>
 
@@ -48,6 +48,18 @@
 
 ## 直接体验
 
+### 安装 Mac App
+
+1. 下载 [Jianjian-macOS-universal-v1.0.0.zip](https://github.com/dddaisy0222/jianjian-files/releases/latest/download/Jianjian-macOS-universal-v1.0.0.zip)。
+2. 解压后，把「拣拣.app」拖进“应用程序”。
+3. 首次打开时，在 Finder 中右键「拣拣.app」并选择「打开」。
+
+支持 macOS 13 及以上，Apple Silicon 与 Intel Mac 均可使用。
+
+> 当前版本采用临时签名，尚未经过 Apple 公证，所以第一次需要右键打开。应用不会联网，也不会上传文件。
+
+### 网页版
+
 打开 [Cowork 体验版](https://cowork.xiaohongshu.com/f/jianjian-files/)，推荐使用 Mac Chrome：
 
 1. 选择“下载”文件夹并授予读写权限。
@@ -69,6 +81,7 @@ python3 -m http.server 8080
 
 ## 技术实现
 
+- Swift / AppKit：轻量原生 macOS App
 - File System Access API：获取用户主动授予的文件夹读写权限
 - Web Crypto API：本地生成 SHA-256 内容指纹
 - 原生 HTML / CSS / JavaScript：无框架、无构建依赖
@@ -76,12 +89,14 @@ python3 -m http.server 8080
 
 ## 当前边界
 
+- 原生 App 尚未通过 Apple 公证，首次启动需要从 Finder 右键打开。
 - 浏览器无法判断某个 App 是否已经安装，因此安装包不会默认勾选。
 - 为控制浏览器内存占用，超过 120 MB 的同大小文件只标记为“疑似重复”。
 - 撤销记录保留在当前页面会话中；关闭页面后仍可从“拣拣暂存区”手动恢复。
 
 ## Roadmap
 
+- Apple Developer ID 签名与公证
 - 原生 macOS 菜单栏版本
 - 文件预览与版本差异对比
 - 可解释的文件来源时间线

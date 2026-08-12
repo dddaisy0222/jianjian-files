@@ -70,6 +70,8 @@ h1, h2, p { overflow-wrap: anywhere; }
 .welcome-actions { display: flex; align-items: center; gap: 20px; }
 .primary-button, .secondary-button, .ghost-button, .text-button { border-radius: 10px; cursor: pointer; transition: .18s ease; }
 .primary-button { min-height: 43px; padding: 0 16px; border: 1px solid var(--ink); background: var(--ink); color: white; display: inline-flex; align-items: center; gap: 36px; font-size: 11px; font-weight: 650; }
+.download-button { background: var(--coral); border-color: var(--coral); text-decoration: none; }
+.download-button:hover { background: #dc624b; border-color: #dc624b; }
 .primary-button:hover { transform: translateY(-1px); background: #34332f; box-shadow: 0 8px 22px rgba(31,31,29,.16); }
 .primary-button b { color: #aca9a3; font-size: 9px; }
 .primary-button.small { min-height: 36px; gap: 8px; }
@@ -242,6 +244,8 @@ dialog::backdrop { background: rgba(43,40,36,.45); backdrop-filter: blur(8px); }
   .titlebar { position: sticky; top: 0; z-index: 20; }
   .welcome-view { padding: 42px 22px; }
   .welcome-copy h1 { font-size: 44px; }
+  .welcome-actions { align-items: stretch; flex-direction: column; gap: 9px; }
+  .welcome-actions .primary-button { justify-content: space-between; }
   .capability-strip { grid-template-columns: 1fr; gap: 18px; }
   .results-view { padding: 30px 18px 80px; }
   .results-toolbar { align-items: flex-start; }

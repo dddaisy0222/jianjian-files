@@ -2,6 +2,8 @@
 .cowork.json
 .cowork/
 *.zip
+build/
+macos/CoreSmokeTest.swift
 
 # Keep only the final product cover.
 cover*.png
